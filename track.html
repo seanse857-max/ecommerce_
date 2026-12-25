@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lacak Pesanan &amp; Live Lokasi — Rot n Dirt</title>
+  <meta name="description" content="Lacak posisi live paket Rot n Dirt secara real-time beserta notifikasi otomatis setiap kurir tiba di kota transit baru.">
+  <meta property="og:site_name" content="Rot n Dirt">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lacak Pesanan &amp; Live Lokasi — Rot n Dirt">
+  <meta property="og:description" content="Pantau perjalanan paket Rot n Dirt secara real-time.">
+  <meta property="og:image" content="/assets/img/lifestyle/hero-lookbook.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/track.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="site">
+    <aside class="sidebar" id="site-sidebar" aria-label="Navigasi samping"></aside>
+
+    <div class="content">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="main" id="main-content">
+        <header class="trk-head">
+          <div>
+            <p class="trk-eyebrow">Rot n Dirt &middot; Real-Time Logistics</p>
+            <h1 class="trk-title">Lacak Live Lokasi Paket</h1>
+          </div>
+          <div class="trk-live-pill" id="sse-status-pill">
+            <span class="trk-dot" aria-hidden="true"></span>
+            <span id="sse-status-text">Live Real-Time Aktif</span>
+          </div>
+        </header>
+
+        <!-- Form Input Nomor Invoice / Resi -->
+        <section class="trk-lookup" aria-label="Pencarian Resi atau Invoice">
+          <form class="trk-lookup__form" id="trk-search-form">
+            <label for="trk-query-input" class="visually-hidden">Nomor Invoice atau Nomor Resi</label>
+            <input
+              class="trk-lookup__input"
+              id="trk-query-input"
+              type="text"
+              placeholder="Masukkan Nomor Invoice (mis. RND-...) atau Nomor Resi (JNE / JP / 004...)"
+              autocomplete="off"
+              required
+            >
+            <button type="submit" class="btn">Lacak Paket</button>
+          </form>
+          <div class="trk-recent" id="trk-recent-bar" hidden></div>
+        </section>
+
+        <!-- Empty / Error State -->
+        <section id="trk-empty" class="trk-lookup" style="text-align:center;padding:42px 20px;" hidden>
+          <p style="font-size:12px;text-transform:uppercase;font-weight:600;margin-bottom:6px;" id="trk-empty-title">Masukkan Nomor Invoice atau Resi</p>
+          <p style="font-size:12px;color:var(--muted);max-width:460px;margin:0 auto 16px;" id="trk-empty-sub">Cek nomor invoice pada halaman konfirmasi pesanan Anda, atau buat pesanan terlebih dahulu dari katalog.</p>
+          <a href="shop.html" class="btn btn--outline">Buka Katalog</a>
+        </section>
+
+        <!-- Active Live Tracking Dashboard -->
+        <div id="trk-dashboard" hidden>
+          <!-- Top 4 Key Metrics -->
+          <section class="trk-stats" aria-label="Ringkasan Pengiriman">
+            <div class="trk-stat">
+              <div class="trk-stat__label">No. Resi / Invoice</div>
+              <div class="trk-stat__val" id="stat-awb">-</div>
+            </div>
+            <div class="trk-stat">
+              <div class="trk-stat__label">Ekspedisi</div>
+              <div class="trk-stat__val" id="stat-courier">-</div>
+            </div>
+            <div class="trk-stat">
+              <div class="trk-stat__label">Posisi Paket Saat Ini</div>
+              <div class="trk-stat__val" id="stat-current-city">-</div>
+            </div>
+            <div class="trk-stat">
+              <div class="trk-stat__label">Kota Tujuan</div>
+              <div class="trk-stat__val" id="stat-dest-city">-</div>
+            </div>
+          </section>
+
+          <!-- Live GPS Map & Corridor Stepper -->
+          <section class="trk-map-card" aria-label="Peta Live Lokasi Kurir">
+            <div class="trk-map-head">
+              <div class="trk-map-head__title">
+                <span class="trk-dot" aria-hidden="true"></span>
+                <span>Peta Live Pergerakan Kurir</span>
+              </div>
+              <div class="trk-map-tools">
+                <button type="button" class="trk-chip-btn is-active" id="zoom-corridor-btn">Fokus Rute</button>
+                <button type="button" class="trk-chip-btn" id="zoom-nusantara-btn">Peta Indonesia</button>
+                <button type="button" class="trk-chip-btn" id="browser-notif-btn">Aktifkan Notif Browser</button>
+              </div>
+            </div>
+
+            <div class="trk-map-stage" id="trk-map-stage">
+              <svg id="trk-svg-map" viewBox="0 0 880 340" role="img" aria-label="Peta rute perjalanan paket"></svg>
+              <div class="trk-map-hud">
+                <span>GPS: <strong id="hud-coords">-6.8694, 109.1402</strong></span>
+                <span>Titik Aktif: <strong id="hud-hub">-</strong></span>
+                <span>Progres: <strong id="hud-progress">1 / 4</strong></span>
+              </div>
+              <a class="trk-map-ext" id="hud-osm-link" href="https://www.openstreetmap.org" target="_blank" rel="noopener">Lihat Titik di Peta Detail &nearr;</a>
+            </div>
+
+            <div class="trk-corridor" id="trk-corridor"></div>
+          </section>
+
+          <!-- Admin-Only Live Courier Control Bar (Hidden from Public Visitors) -->
+          <section class="trk-sim-bar" id="trk-sim-bar" aria-label="Kontrol Perpindahan Kota Kurir (Khusus Admin)" hidden>
+            <div class="trk-sim-bar__info">
+              <strong>Kontrol Admin &mdash; Live Perpindahan Kota &amp; Notifikasi</strong>
+              <span>Majukan posisi kurir ke kota transit berikutnya untuk memperbarui peta GPS &amp; mengirim notifikasi real-time ke pembeli.</span>
+            </div>
+            <div class="trk-sim-bar__btns">
+              <button type="button" class="btn" id="btn-auto-drive">Mulai Live Jalan Otomatis</button>
+              <button type="button" class="btn btn--outline" id="btn-next-city">Pindah Kota Berikutnya</button>
+              <button type="button" class="btn btn--outline" id="btn-reset-route">Reset ke Tegal</button>
+            </div>
+          </section>
+
+          <!-- Split Columns: Left = Riwayat Perjalanan Paket, Right = Notifikasi Pindah Kota -->
+          <div class="trk-cols">
+            <section class="trk-box" aria-labelledby="tl-heading">
+              <div class="trk-box__head">
+                <h2 class="trk-box__title" id="tl-heading">Riwayat Perjalanan Paket</h2>
+                <a class="u-link" id="trk-invoice-link" href="invoice.html" style="font-size:11px;text-transform:uppercase;">Lihat Invoice</a>
+              </div>
+              <ol class="trk-timeline" id="trk-timeline"></ol>
+            </section>
+
+            <section class="trk-box" aria-labelledby="ntf-heading">
+              <div class="trk-box__head">
+                <h2 class="trk-box__title" id="ntf-heading">Notifikasi Perpindahan Kota</h2>
+                <span style="font-size:10.5px;color:var(--muted);text-transform:uppercase;" id="ntf-count">0 Notif</span>
+              </div>
+              <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">
+                Notifikasi otomatis dikirim setiap kali kurir memasuki kota baru sepanjang rute pengiriman.
+              </p>
+              <ul class="trk-notifs" id="trk-notifs"></ul>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer" id="site-footer">
+        <div class="footer__bar">
+          <nav class="footer__links" aria-label="Halaman kebijakan">
+            <a href="privacy-policy.html">Kebijakan Privasi</a>
+            <a href="refund-policy.html">Kebijakan Pengembalian</a>
+            <a href="terms-and-conditions.html">Syarat &amp; Ketentuan</a>
+            <a href="mailto:seanse857@gmail.com">seanse857@gmail.com</a>
+          </nav>
+          <div class="footer__right"><span>&copy; 2026 ROT N DIRT</span></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Floating Real-Time Push Notification Stack -->
+  <div class="city-push-stack" id="city-push-stack" aria-live="assertive"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/track.js"></script>
+</body>
+</html>

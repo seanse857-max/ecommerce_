@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Rot n Dirt</title>
+  <meta name="description" content="Halaman Checkout Rot n Dirt — Pengiriman Lokal / COD Area Tegal, Ekspedisi Indonesia &amp; Worldwide Shipping.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/checkout.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="site">
+    <aside class="sidebar" id="site-sidebar" aria-label="Navigasi samping"></aside>
+
+    <div class="content">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="main" id="main-content">
+        <header class="ck-head">
+          <div>
+            <p class="ck-eyebrow">Rot n Dirt &middot; Grit Over Glamour</p>
+            <h1 class="ck-title">Checkout Pengiriman</h1>
+          </div>
+          <a class="ck-back" href="shop.html">&larr; Lanjut Belanja</a>
+        </header>
+
+        <!-- Empty Bag Fallback -->
+        <section class="ck-empty" id="ck-empty" hidden>
+          <p class="ck-eyebrow" style="margin:0;">Tas Belanja Kosong</p>
+          <h2 style="font-size:16px;text-transform:uppercase;letter-spacing:0.04em;">Belum Ada Produk untuk Di-checkout</h2>
+          <p id="ck-empty-desc" style="color:var(--muted);max-width:440px;">Pilih produk dan ukuran terlebih dahulu dari katalog Rot n Dirt sebelum melanjutkan ke Checkout.</p>
+          <div class="ck-empty__actions">
+            <a href="shop.html" class="btn">Buka Katalog</a>
+            <button type="button" class="btn btn--outline" id="ck-seed-demo" hidden>Muat Contoh Pesanan</button>
+          </div>
+        </section>
+
+        <!-- Active Checkout Form & Real-Time Summary -->
+        <form class="ck-layout" id="checkout-form" novalidate hidden>
+          <div class="ck-stack">
+            <!-- STEP 01: Alamat Pengiriman -->
+            <section class="ck-card" aria-labelledby="step-address-title">
+              <div class="ck-card__head">
+                <h2 class="ck-card__title" id="step-address-title">Alamat Pengiriman</h2>
+                <span class="ck-card__step">Langkah 01</span>
+              </div>
+
+              <div class="ck-fields">
+                <div class="ck-row-2">
+                  <div class="ck-field" id="field-name">
+                    <label class="ck-label" for="ck-name">Nama Lengkap <span class="req">*</span></label>
+                    <input class="ck-input" id="ck-name" name="name" type="text" placeholder="Contoh: Raka Pratama" autocomplete="name" required>
+                    <div class="ck-error" id="err-name"></div>
+                  </div>
+
+                  <div class="ck-field" id="field-whatsapp">
+                    <label class="ck-label" for="ck-whatsapp">Nomor WhatsApp <span class="req">*</span></label>
+                    <input class="ck-input" id="ck-whatsapp" name="whatsapp" type="tel" placeholder="Contoh: 081234567890" autocomplete="tel" required>
+                    <div class="ck-error" id="err-whatsapp"></div>
+                  </div>
+                </div>
+
+                <!-- Searchable Kota / Kabupaten Dropdown -->
+                <div class="ck-field" id="field-city">
+                  <label class="ck-label" for="ck-city-input">Kota / Kabupaten <span class="req">*</span></label>
+                  <div class="city-combo" id="city-combo">
+                    <div class="city-combo__wrap">
+                      <input
+                        class="ck-input city-combo__input"
+                        id="ck-city-input"
+                        type="text"
+                        placeholder="Cari atau pilih Kota / Kabupaten (mis. Kota Tegal, Jakarta, Bandung...)"
+                        autocomplete="off"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-expanded="false"
+                        aria-controls="ck-city-list"
+                        required
+                      >
+                      <button type="button" class="city-combo__clear" id="ck-city-clear" hidden aria-label="Reset kota">Reset</button>
+                      <span class="city-combo__chevron" aria-hidden="true">&#9662;</span>
+                    </div>
+                    <input type="hidden" id="ck-city-value" name="city">
+                    <ul class="city-combo__list" id="ck-city-list" role="listbox" hidden></ul>
+                  </div>
+
+                  <div class="city-quick" aria-label="Pilihan cepat kota">
+                    <button type="button" data-quick-city="Kota Tegal">Kota Tegal</button>
+                    <button type="button" data-quick-city="Kabupaten Tegal">Kabupaten Tegal</button>
+                    <button type="button" data-quick-city="Jakarta Selatan">Jakarta Selatan</button>
+                    <button type="button" data-quick-city="Kota Bandung">Kota Bandung</button>
+                    <button type="button" data-quick-city="Kota Semarang">Kota Semarang</button>
+                    <button type="button" data-quick-city="Kota Surabaya">Kota Surabaya</button>
+                    <button type="button" data-quick-city="Kota Yogyakarta">Kota Yogyakarta</button>
+                    <button type="button" data-quick-city="International / Luar Negeri">Luar Negeri (Worldwide)</button>
+                  </div>
+                  <div class="ck-error" id="err-city"></div>
+                </div>
+
+                <div class="ck-field" id="field-country" hidden>
+                  <label class="ck-label" for="ck-country">Negara Tujuan (Country) <span class="req">*</span></label>
+                  <input class="ck-input" id="ck-country" name="country" type="text" placeholder="Contoh: Singapore, Malaysia, Japan, Australia, United States...">
+                  <div class="ck-error" id="err-country"></div>
+                </div>
+
+                <div class="ck-field" id="field-address">
+                  <label class="ck-label" for="ck-address">Alamat Lengkap (Jalan, Kecamatan, Kode Pos) <span class="req">*</span></label>
+                  <textarea class="ck-textarea" id="ck-address" name="address" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, dan kode pos..." required></textarea>
+                  <div class="ck-error" id="err-address"></div>
+                </div>
+
+                <div class="ck-field" id="field-notes">
+                  <label class="ck-label" for="ck-notes">Catatan Opsional <span class="opt">(Opsional)</span></label>
+                  <input class="ck-input" id="ck-notes" name="notes" type="text" placeholder="Patokan rumah, warna pagar, atau jam pengiriman COD...">
+                </div>
+              </div>
+            </section>
+
+            <!-- STEP 02: Metode Pengiriman (Dinamis Berdasarkan Kota / Kabupaten) -->
+            <section class="ck-card" aria-labelledby="step-ship-title">
+              <div class="ck-card__head">
+                <h2 class="ck-card__title" id="step-ship-title">Metode Pengiriman</h2>
+                <span class="ck-card__step">Langkah 02</span>
+              </div>
+
+              <!-- Prompt before city selected -->
+              <div class="city-prompt-box" id="ship-wait-city">
+                Pilih <strong>Kota / Kabupaten</strong> di atas untuk menampilkan opsi pengiriman yang tersedia.
+              </div>
+
+              <!-- Kondisi A: Area Tegal Badge -->
+              <div class="tegal-badge" id="tegal-shipping-badge" role="status" aria-live="polite" hidden>
+                <span class="tegal-badge__dot" aria-hidden="true"></span>
+                <div>
+                  <div class="tegal-badge__title">Area Tegal Terdeteksi &mdash; Tersedia Pengiriman Lokal / COD (Gratis Ongkir / Sesuai Kesepakatan)</div>
+                  <p class="tegal-badge__sub">Ekspedisi reguler dinonaktifkan otomatis. Pesanan Anda akan diteruskan langsung ke WhatsApp Admin Rot n Dirt untuk penjadwalan kurir lokal Tegal atau COD.</p>
+                </div>
+              </div>
+
+              <!-- Kondisi C: Worldwide / International Badge -->
+              <div class="tegal-badge" id="intl-shipping-badge" role="status" aria-live="polite" hidden>
+                <span class="tegal-badge__dot" aria-hidden="true"></span>
+                <div>
+                  <div class="tegal-badge__title">Pengiriman Internasional (Worldwide Shipping &mdash; DHL / EMS / Pos Ekspor)</div>
+                  <p class="tegal-badge__sub">Kami mengirim ke seluruh dunia dari Tegal, Indonesia. Ongkos kirim internasional dihitung berdasarkan negara tujuan dan berat paket via konfirmasi Admin.</p>
+                </div>
+              </div>
+
+              <!-- Kondisi B: Regular Couriers (Luar Kota Tegal) -->
+              <div id="regular-courier-wrap" hidden>
+                <div class="option-grid" id="courier-options" role="radiogroup" aria-label="Pilihan Kurir Ekspedisi"></div>
+                <div class="ck-error" id="err-courier" style="margin-top:8px;"></div>
+              </div>
+            </section>
+
+            <!-- STEP 03: Metode Pembayaran (Hanya untuk Kondisi B: Luar Kota Tegal) -->
+            <section class="ck-card" id="payment-section-card" aria-labelledby="step-pay-title" hidden>
+              <div class="ck-card__head">
+                <h2 class="ck-card__title" id="step-pay-title">Metode Pembayaran</h2>
+                <span class="ck-card__step">Langkah 03</span>
+              </div>
+
+              <div id="payment-options"></div>
+              <div class="ck-error" id="err-payment" style="margin-top:8px;"></div>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: Sticky Order Summary & Dynamic CTA -->
+          <aside class="ck-card ck-summary" aria-labelledby="summary-title">
+            <div class="ck-card__head">
+              <h2 class="ck-card__title" id="summary-title">Ringkasan Pesanan</h2>
+              <span class="ck-card__step" id="summary-count">0 Item</span>
+            </div>
+
+            <ul class="ck-items" id="ck-summary-items"></ul>
+
+            <div class="ck-totals">
+              <div class="ck-totals__row">
+                <span>Subtotal Produk</span>
+                <span id="ck-subtotal">Rp 0</span>
+              </div>
+              <div class="ck-totals__row">
+                <span id="ck-shipping-label">Ongkos Kirim</span>
+                <span id="ck-shipping-cost">Pilih Kota</span>
+              </div>
+              <div class="ck-totals__grand">
+                <span>Total Pembayaran</span>
+                <span id="ck-grand-total">Rp 0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="ck-submit" id="ck-submit-btn">
+              <span id="ck-submit-icon" hidden aria-hidden="true"></span>
+              <span id="ck-submit-text">Pilih Kota Pengiriman</span>
+            </button>
+
+            <p class="ck-footnote" id="ck-submit-note">
+              Jaminan pengembalian 30 hari &middot; Bantuan: <a class="u-link" href="mailto:seanse857@gmail.com">seanse857@gmail.com</a>
+            </p>
+          </aside>
+        </form>
+      </main>
+
+      <footer class="footer" id="site-footer">
+        <div class="footer__bar">
+          <nav class="footer__links" aria-label="Halaman kebijakan">
+            <a href="privacy-policy.html">Kebijakan Privasi</a>
+            <a href="refund-policy.html">Kebijakan Pengembalian</a>
+            <a href="terms-and-conditions.html">Syarat &amp; Ketentuan</a>
+            <a href="mailto:seanse857@gmail.com">seanse857@gmail.com</a>
+          </nav>
+          <div class="footer__right"><span>&copy; 2026 ROT N DIRT</span></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

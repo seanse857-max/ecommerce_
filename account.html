@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akun — Rot n Dirt</title>
+  <meta name="description" content="Masuk atau daftar akun Rot n Dirt untuk melihat riwayat pesanan dan melacak pengiriman.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="site">
+    <aside class="sidebar" id="site-sidebar" aria-label="Navigasi samping"></aside>
+
+    <div class="content">
+      <header class="topbar" id="site-topbar"></header>
+
+      <main class="main" id="main-content">
+        <header class="acc-head">
+          <div>
+            <p class="acc-eyebrow">Rot n Dirt &middot; Account</p>
+            <h1 class="acc-title" id="acc-page-title">Akun</h1>
+          </div>
+          <button type="button" class="btn btn--outline" id="acc-top-logout" hidden>Keluar (Logout)</button>
+        </header>
+
+        <!-- VIEW 1: GUEST (1 KOTAK: MASUK & DAFTAR AKUN) -->
+        <section class="acc-auth-single" id="acc-guest-view" hidden>
+          <div class="acc-box">
+            <div class="acc-tabs" role="tablist" aria-label="Mode Akun">
+              <button type="button" class="acc-tab-btn is-active" id="tab-btn-login" role="tab" aria-selected="true" aria-controls="panel-login">Masuk</button>
+              <button type="button" class="acc-tab-btn" id="tab-btn-register" role="tab" aria-selected="false" aria-controls="panel-register">Daftar Akun Baru</button>
+            </div>
+
+            <!-- Panel Masuk -->
+            <div id="panel-login" role="tabpanel" aria-labelledby="tab-btn-login">
+              <p class="acc-box__sub">
+                Masuk dengan akun Rot n Dirt Anda untuk melihat riwayat pesanan dan alamat tersimpan.
+              </p>
+
+              <div class="acc-msg" id="login-msg" role="alert" hidden></div>
+
+              <form id="unified-login-form" novalidate>
+                <div class="acc-field">
+                  <label class="acc-label" for="li-identifier">Email</label>
+                  <input class="acc-input" id="li-identifier" type="text" autocomplete="username" placeholder="nama@email.com" required>
+                </div>
+                <div class="acc-field">
+                  <label class="acc-label" for="li-password">Password</label>
+                  <input class="acc-input" id="li-password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn--block" id="li-submit-btn">Masuk</button>
+              </form>
+
+              <div class="acc-switch-row">
+                Belum punya akun?
+                <button type="button" id="switch-to-register">Daftar Akun Baru</button>
+              </div>
+            </div>
+
+            <!-- Panel Daftar Akun Baru (Pelanggan) -->
+            <div id="panel-register" role="tabpanel" aria-labelledby="tab-btn-register" hidden>
+              <p class="acc-box__sub">
+                Buat akun pembeli baru untuk menyimpan alamat pengiriman saat Checkout dan memantau riwayat perjalanan paket Anda.
+              </p>
+
+              <div class="acc-msg" id="reg-msg" role="alert" hidden></div>
+
+              <form id="customer-register-form" novalidate>
+                <div class="acc-field">
+                  <label class="acc-label" for="rg-name">Nama Lengkap</label>
+                  <input class="acc-input" id="rg-name" type="text" autocomplete="name" placeholder="Contoh: Raka Pratama" required>
+                </div>
+                <div class="acc-field">
+                  <label class="acc-label" for="rg-email">Alamat Email</label>
+                  <input class="acc-input" id="rg-email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+                </div>
+                <div class="acc-field">
+                  <label class="acc-label" for="rg-whatsapp">Nomor WhatsApp</label>
+                  <input class="acc-input" id="rg-whatsapp" type="tel" autocomplete="tel" placeholder="081234567890">
+                </div>
+                <div class="acc-field">
+                  <label class="acc-label" for="rg-password">Password (Min. 6 Karakter)</label>
+                  <input class="acc-input" id="rg-password" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter" required>
+                </div>
+                <button type="submit" class="btn btn--block" id="rg-submit-btn">Buat Akun</button>
+              </form>
+
+              <div class="acc-switch-row">
+                Sudah punya akun?
+                <button type="button" id="switch-to-login">Masuk di sini</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="acc-session-view" hidden></section>
+
+        <!-- VIEW 3: LOGGED IN AS CUSTOMER -->
+        <section class="acc-dash-grid" id="acc-customer-view" hidden>
+          <div class="acc-box">
+            <div class="acc-box__head">
+              <h2 class="acc-box__title">Riwayat Pesanan Saya</h2>
+              <span style="font-size:10.5px;color:var(--muted);text-transform:uppercase;" id="acc-orders-count">0 Pesanan</span>
+            </div>
+            <div id="acc-orders-container"></div>
+          </div>
+
+          <div class="acc-box">
+            <div class="acc-box__head">
+              <h2 class="acc-box__title">Profil &amp; Alamat Tersimpan</h2>
+            </div>
+            <p class="acc-box__sub">Alamat ini otomatis mengisi form pengiriman saat Anda melakukan Checkout.</p>
+
+            <div class="acc-msg acc-msg--ok" id="prof-msg" hidden></div>
+
+            <form id="customer-profile-form">
+              <div class="acc-field">
+                <label class="acc-label" for="pf-user-email">Email Akun</label>
+                <input class="acc-input" id="pf-user-email" type="email" disabled style="background:var(--tile);color:var(--muted);">
+              </div>
+              <div class="acc-field">
+                <label class="acc-label" for="pf-user-name">Nama Lengkap</label>
+                <input class="acc-input" id="pf-user-name" type="text" required>
+              </div>
+              <div class="acc-field">
+                <label class="acc-label" for="pf-user-wa">Nomor WhatsApp</label>
+                <input class="acc-input" id="pf-user-wa" type="tel" placeholder="081234567890">
+              </div>
+              <div class="acc-field">
+                <label class="acc-label" for="pf-user-city">Kota / Kabupaten</label>
+                <input class="acc-input" id="pf-user-city" type="text" placeholder="Contoh: Kota Tegal / Kota Bandung">
+              </div>
+              <div class="acc-field">
+                <label class="acc-label" for="pf-user-addr">Alamat Lengkap</label>
+                <textarea class="acc-textarea" id="pf-user-addr" placeholder="Jalan, nomor rumah, kecamatan, kode pos..."></textarea>
+              </div>
+              <button type="submit" class="btn btn--block">Simpan Profil</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="site-footer">
+        <div class="footer__bar">
+          <nav class="footer__links" aria-label="Halaman kebijakan">
+            <a href="privacy-policy.html">Kebijakan Privasi</a>
+            <a href="refund-policy.html">Kebijakan Pengembalian</a>
+            <a href="terms-and-conditions.html">Syarat &amp; Ketentuan</a>
+            <a href="mailto:seanse857@gmail.com">seanse857@gmail.com</a>
+          </nav>
+          <div class="footer__right"><span>&copy; 2026 ROT N DIRT</span></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/account.js"></script>
+</body>
+</html>
